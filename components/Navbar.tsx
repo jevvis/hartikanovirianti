@@ -87,7 +87,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden xl:flex items-center justify-center flex-1 min-w-0 gap-1.5 xl:gap-0.5 min-[1400px]:gap-2 2xl:gap-3 px-2">
+        <div className="hidden xl:flex items-center justify-center flex-1 min-w-0 gap-0.5 px-1">
           {currentLinks.map((link) => (
             <a
               key={link.label}
@@ -99,7 +99,7 @@ export default function Navbar() {
                   handleNavClick(e, link.href)
                 }
               }}
-              className={`nav-link whitespace-nowrap text-[10.5px] min-[1400px]:text-[11.5px] tracking-wider font-semibold px-1.5 min-[1400px]:px-2 py-1 rounded-full transition-all hover:text-[var(--foreground)] ${
+              className={`nav-link whitespace-nowrap text-[10.5px] tracking-wider font-semibold px-1.5 py-1 rounded-full transition-all hover:text-[var(--foreground)] ${
                 isProjectSection && link.id === activeProjectTab
                   ? 'text-[var(--foreground)] bg-[var(--foreground)]/10'
                   : 'text-[var(--muted)] hover:bg-[var(--foreground)]/5'
