@@ -9,6 +9,7 @@ const mainLinkKeys = [
   { key: 'nav.about', id: 'about', href: '/#about' },
   { key: 'nav.education', id: 'education', href: '/#education' },
   { key: 'nav.work', id: 'work', href: '/#work' },
+  { key: 'nav.research', id: 'research', href: '/#research' },
   { key: 'nav.org', id: 'trainings', href: '/#trainings' },
   { key: 'nav.achievements', id: 'achievements', href: '/#achievements' },
   { key: 'nav.awards', id: 'awards', href: '/#awards' },

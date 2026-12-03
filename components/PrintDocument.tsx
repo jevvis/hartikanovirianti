@@ -1,6 +1,7 @@
 'use client'
 
 import type { CSSProperties, ReactNode } from 'react'
+import { Species } from './ResearchSection'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { siteData } from '@/lib/data'
 
@@ -25,7 +26,7 @@ const CERT_IMG = ['/galeri/cert-1.jpg', '/galeri/cert-2.jpg', '/galeri/cert-3.jp
 const EDU_IMG = ['/galeri/edu-1.jpg', '/galeri/edu-2.jpg']
 const ORG_IMG = ['/galeri/org-2-1.jpg', '/galeri/org-1-1.jpg', '/galeri/org-2-2.jpg', '/galeri/org-3-2.jpg', '/galeri/org-1-2.jpg']
 
-const TOTAL = 10
+const TOTAL = 11
 const PH = '209.6mm' // tinggi halaman
 
 // motif gelombang dari situs
@@ -228,8 +229,38 @@ export default function PrintDocument() {
       <WorkPage n={4} items={[1, 2, 3]} dark={false} />
       <WorkPage n={5} items={[4, 5]} dark />
 
-      {/* 6. Kegiatan & pengabdian (gelap, mosaik foto) */}
-      <Page n={6} bg={INK} color="#fff" waves={{ c: EM, o: 0.14 }} footer="#8a8a8a">
+      {/* 6. Proyek penelitian */}
+      <Page n={6} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.05 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 128mm', gap: '11mm', height: '100%' }}>
+          <div>
+            <Label>{t('research.label')}</Label>
+            <h2 style={{ fontFamily: OSW, fontSize: '30pt', fontWeight: 700, lineHeight: 1.02, textTransform: 'uppercase', marginTop: 3 }}>{t('research.title')}</h2>
+            <span style={{ display: 'inline-block', marginTop: '6mm', background: INK, color: EMB, borderRadius: 99, padding: '1.8mm 6mm', fontFamily: OSW, fontWeight: 700, fontSize: '13pt', letterSpacing: '0.12em' }}>{t('research.name')}</span>
+            <h3 style={{ fontSize: '13pt', fontWeight: 800, lineHeight: 1.32, marginTop: '5mm' }}><Species text={t('research.judul')} /></h3>
+            <p style={{ fontSize: '9pt', fontWeight: 700, color: G, marginTop: '3mm' }}>{t('research.fieldLabel')}: {t('research.fields').split('|').join(' · ')}</p>
+            <p style={{ fontSize: '9.2pt', lineHeight: 1.55, marginTop: '4mm', textAlign: 'justify', color: '#222' }}>{t('research.desc')}</p>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3mm 5mm', marginTop: '6mm' }}>
+              {t('research.stages').split('|').map((st, i) => (
+                <div key={st} style={{ borderTop: `2px solid ${EM}`, paddingTop: '1.5mm' }}>
+                  <p style={{ fontFamily: OSW, fontWeight: 700, fontSize: '15pt', color: G, lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</p>
+                  <p style={{ fontSize: '8.6pt', fontWeight: 700, lineHeight: 1.4, marginTop: 3 }}>{st}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6mm', alignSelf: 'center' }}>
+            {[1, 2].map((n) => (
+              <div key={n} style={{ transform: `rotate(${n === 1 ? -1.2 : 1.2}deg)`, background: '#fff', padding: '2mm', boxShadow: '0 3mm 7mm rgba(0,0,0,.22)' }}>
+                <Photo src={`/galeri/riset-${n}.jpg`} h="84mm" />
+                <p style={{ fontSize: '8pt', fontWeight: 700, textAlign: 'center', marginTop: '2mm', color: INK }}>{t(`research.photo${n}`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Page>
+
+      {/* 7. Kegiatan & pengabdian (gelap, mosaik foto) */}
+      <Page n={7} bg={INK} color="#fff" waves={{ c: EM, o: 0.14 }} footer="#8a8a8a">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <div>
             <Label c={EMB}>{t('trainings.label')}</Label>
@@ -258,8 +289,8 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 7. Organisasi + prestasi */}
-      <Page n={7} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.06 }}>
+      {/* 8. Organisasi + prestasi */}
+      <Page n={8} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.06 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 120mm', gap: '12mm', height: '100%' }}>
           <div>
             <Label>{t('trainings.label')}</Label>
@@ -294,8 +325,8 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 8. Sertifikasi (hijau tua, bingkai putih miring) */}
-      <Page n={8} bg={`linear-gradient(160deg, ${EMD} 0%, ${EMX} 100%)`} color="#fff" waves={{ c: '#6ee7b7', o: 0.14 }} footer="#6ee7b7">
+      {/* 9. Sertifikasi (hijau tua, bingkai putih miring) */}
+      <Page n={9} bg={`linear-gradient(160deg, ${EMD} 0%, ${EMX} 100%)`} color="#fff" waves={{ c: '#6ee7b7', o: 0.14 }} footer="#6ee7b7">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <div>
             <Label c={EMB}>{t('awards.label')}</Label>
@@ -318,8 +349,8 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 9. Kemampuan */}
-      <Page n={9} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.05 }}>
+      {/* 10. Kemampuan */}
+      <Page n={10} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.05 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '124mm 1fr', gap: '12mm', height: '100%' }}>
           <div style={{ background: INK, color: '#fff', borderRadius: '6mm', padding: '9mm 9mm 9mm', position: 'relative', alignSelf: 'start', paddingBottom: '9mm' }}>
             <Label c={EMB}>{t('skills.label')}</Label>
@@ -352,8 +383,8 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 10. Kontak (penutup gelap) */}
-      <Page n={10} bg={INK} color="#fff" waves={{ c: EM, o: 0.18 }} footer="#8a8a8a">
+      {/* 11. Kontak (penutup gelap) */}
+      <Page n={11} bg={INK} color="#fff" waves={{ c: EM, o: 0.18 }} footer="#8a8a8a">
         <div style={{ position: 'absolute', right: '-10mm', bottom: '-34mm', width: '150mm', height: '150mm', borderRadius: '50%', background: 'radial-gradient(circle, rgba(16,185,129,.6) 0%, rgba(16,185,129,.16) 50%, rgba(16,185,129,0) 70%)' }} />
         <div style={{ position: 'relative', height: '100%' }}>
           <Label c={EMB}>{t('contact.label')}</Label>

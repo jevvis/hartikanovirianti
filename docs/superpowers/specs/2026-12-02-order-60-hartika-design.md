@@ -27,3 +27,8 @@ Situs portofolio apoteker dwibahasa (ID/EN), tema hijau bawaan Template 1, denga
 - Lokasi magang tidak dicantumkan.
 - Ditambah sertifikat PKB Kemenkes "Mekanisme Molekuler Diabetes" (13-14 Des 2025); nomor dan QR diburamkan.
 - Catatan: papan di foto Marindal menulis Kab. Deli Serdang; situs memakai ucapan klien "Marindal I, Medan".
+
+## Revisi 2026-12-03: Proyek Penelitian (permintaan klien)
+- Bagian baru "Proyek Penelitian" (AVOPATCH HERBAL) setelah Pengalaman Magang, sebelum Kegiatan dan Prestasi; tautan menu RISET/RESEARCH; PDF menjadi 11 halaman (halaman 6).
+- Judul, bidang, dan deskripsi dari pesan klien. Buatan pembuat situs: terjemahan EN, empat "Tahapan Penelitian" (dipecah dari deskripsi), keterangan foto.
+- Foto: IMG_0263 (sediaan) dan IMG_9466 (seminar hasil; baris NPM di slide diburamkan). IMG_5592 (patch di cawan petri) dan IMG_5593 (kelinci di kandang) tidak dipasang karena klien meminta 2 foto.
