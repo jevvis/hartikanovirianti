@@ -1075,7 +1075,7 @@ export function EducationSection() {
 
                 {/* Photo Column inside the SAME single card */}
                 <div className="w-full lg:w-5/12 flex">
-                  <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] rounded-2xl overflow-hidden shadow-md border border-[var(--card-border)] bg-[var(--background)] group">
+                  <div className="relative w-full aspect-[3/4] sm:max-w-md sm:mx-auto lg:max-w-none lg:aspect-auto lg:h-full min-h-[260px] rounded-2xl overflow-hidden shadow-md border border-[var(--card-border)] bg-[var(--background)] group">
                     <img
                       src={edu.image}
                       alt={edu.program}
@@ -1086,7 +1086,7 @@ export function EducationSection() {
                     {/* University badge top-left */}
                     <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-white text-xs font-semibold shadow-lg font-sans">
                       <img src="/galeri/ikdh-logo.png" alt="IKDH" className="w-5 h-5 object-contain" />
-                      <span>IKDH Deli Tua</span>
+                      <span className="max-[359px]:hidden">IKDH Deli Tua</span>
                     </div>
 
                     {/* Period pill top-right */}
